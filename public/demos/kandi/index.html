@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K&amp;I Kitchens — Beautifully Crafted Bespoke Kitchens, London</title>
+  <meta name="description" content="At K&amp;I Kitchens we design and install beautifully crafted bespoke kitchens for homes in and around London. More than 20 years of craftsmanship.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <!-- Three.js r128 via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP 3.12.2 + ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================
+       Opening Scene Overlay (Section 1)
+       Pure timed animation — no scroll needed
+       ============================================================ -->
+  <div id="opening-scene" class="opening-scene" aria-hidden="true">
+    <p class="opening-line line-1">Twenty years of craftsmanship.</p>
+    <p class="opening-line line-2">One kitchen at a time.</p>
+  </div>
+
+  <!-- ============================================================
+       Navigation
+       ============================================================ -->
+  <nav class="site-nav" id="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="K&amp;I Kitchens home">
+        K<span class="amp">&amp;</span>I Kitchens
+      </a>
+      <div class="nav-links">
+        <a href="#process">Process</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="#contact" class="nav-cta">Get in Touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       Section 2 — Hero with Live Three.js Cabinet Scene
+       150vh scroll distance, pinned for first 100vh
+       ============================================================ -->
+  <section id="hero-section" class="hero-section" aria-label="Hero">
+    <!-- Three.js renders into this canvas (hidden on mobile) -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <!-- CSS art shown on mobile instead of canvas -->
+    <div class="hero-mobile-art" aria-hidden="true"></div>
+
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <span class="eyebrow">K&amp;I Kitchens · London</span>
+        <h1>Beautifully crafted.<br>Built to last twenty years and beyond.</h1>
+        <p class="hero-sub">We design and install bespoke kitchens for homes across London, in traditional, designer, contemporary, and ultra-modern handleless styles.</p>
+        <a href="portfolio.html" class="btn-primary">View Our Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Section 3 — The Opening Reveal (CSS 3D cabinet door)
+       150vh scroll distance, pinned
+       ============================================================ -->
+  <section id="door-section" class="door-section" aria-label="Craftsmanship reveal">
+    <div class="door-section-label">
+      <p>Handcrafted cabinetry for homes across London.</p>
+    </div>
+
+    <div class="door-stage">
+      <!-- Interior revealed as door opens -->
+      <div class="door-interior" aria-hidden="true">
+        <div class="door-interior-content">
+          <p class="door-reveal-text">Every detail considered.<br>Every joint, every hinge,<br>every finish.</p>
+        </div>
+      </div>
+
+      <!-- The door panel — rotateY driven by scroll scrub -->
+      <div class="door-panel" aria-hidden="true">
+        <div class="door-handle"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Section 4 — Drawer Slide Three.js Scene
+       100vh, pinned
+       ============================================================ -->
+  <section id="drawer-section" class="drawer-section" aria-label="Drawer craftsmanship">
+    <!-- Three.js canvas (hidden on mobile) -->
+    <canvas id="drawer-canvas" aria-hidden="true"></canvas>
+
+    <div class="drawer-overlay">
+      <p class="drawer-text">Soft close runners. Solid construction. Built by hand.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Section 5 — Craftsmanship Detail Panels
+       100vh, pinned
+       ============================================================ -->
+  <section id="craft-section" class="craft-section" aria-label="Craftsmanship detail">
+    <div class="craft-inner">
+      <div class="craft-panels" aria-hidden="true">
+        <div class="craft-panel panel-grain">
+          <span class="panel-caption">The grain.</span>
+        </div>
+        <div class="craft-panel panel-hardware">
+          <span class="panel-caption">The hardware.</span>
+        </div>
+        <div class="craft-panel panel-surface">
+          <span class="panel-caption">The surface.</span>
+        </div>
+      </div>
+      <p class="craft-reveal-line">This is what twenty years of craft looks like.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Section 6 — The Process
+       100vh+, standard scroll (not pinned)
+       ============================================================ -->
+  <section id="process" class="process-section" aria-label="Our process">
+    <div class="section-inner">
+      <span class="eyebrow">How We Work</span>
+      <h2>No pressure. No obligation.<br>Just craftsmanship.</h2>
+
+      <div class="process-timeline">
+        <div class="process-step" data-step="1">
+          <div class="step-number">01</div>
+          <h3>Consultation</h3>
+          <p>There's no obligation when you contact us. We listen first and help you understand your options without any pressure.</p>
+        </div>
+        <div class="process-step" data-step="2">
+          <div class="step-number">02</div>
+          <h3>Design</h3>
+          <p>Traditional, designer, contemporary, or ultra-modern handleless. Your home, your style — we bring it to life.</p>
+        </div>
+        <div class="process-step" data-step="3">
+          <div class="step-number">03</div>
+          <h3>Craft</h3>
+          <p>Every kitchen is designed and installed by hand for homes across London, with the care that only two decades of experience can bring.</p>
+        </div>
+        <div class="process-step" data-step="4">
+          <div class="step-number">04</div>
+          <h3>Aftercare</h3>
+          <p>Decades of experience means we stand behind every kitchen we build. Comprehensive aftercare is part of how we work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Section 7 — As Featured In Strip
+       40vh
+       ============================================================ -->
+  <section class="featured-section" aria-label="Press">
+    <div class="featured-label">As Featured In</div>
+    <p class="featured-name">25 Beautiful Homes</p>
+    <span class="featured-rule" aria-hidden="true"></span>
+  </section>
+
+  <!-- ============================================================
+       Section 8 — Project Preview
+       100vh
+       ============================================================ -->
+  <section class="projects-section" aria-label="Recent projects">
+    <div class="section-inner">
+      <span class="eyebrow">Recent Work</span>
+      <h2>Muswell Hill. Bermondsey.<br>And everywhere in between.</h2>
+
+      <div class="projects-grid">
+        <a href="portfolio.html" class="project-card" aria-label="Muswell Hill project">
+          <div class="project-art project-muswell" role="img" aria-label="Muswell Hill kitchen interior"></div>
+          <div class="project-info">
+            <h3>Muswell Hill</h3>
+            <span class="project-link" aria-hidden="true">View Project →</span>
+          </div>
+        </a>
+
+        <a href="portfolio.html" class="project-card" aria-label="Bermondsey project">
+          <div class="project-art project-bermondsey" role="img" aria-label="Bermondsey kitchen interior"></div>
+          <div class="project-info">
+            <h3>Bermondsey</h3>
+            <span class="project-link" aria-hidden="true">View Project →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Section 9 — Closing CTA
+       100vh
+       ============================================================ -->
+  <section id="contact" class="cta-section" aria-label="Contact">
+    <div class="section-inner">
+      <h2 data-reveal>Ready to design the kitchen<br>you have always wanted?</h2>
+      <p class="cta-sub" data-reveal data-reveal-delay="1">
+        There's no obligation when you get in touch. Let's talk about your space.
+      </p>
+      <div class="cta-buttons" data-reveal data-reveal-delay="2">
+        <a href="tel:02072840046" class="btn-primary">Call 020 7284 0046</a>
+        <a href="portfolio.html" class="btn-secondary">View Our Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Footer
+       ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <span class="footer-brand">K<span class="amp">&amp;</span>I Kitchens</span>
+      </div>
+      <div class="footer-col footer-center">
+        <a href="tel:02072840046" class="footer-phone">020 7284 0046</a>
+      </div>
+      <div class="footer-col footer-right">
+        <span class="footer-location">London</span>
+      </div>
+    </div>
+    <p class="footer-credit">
+      A showcase concept by <a href="https://intelisite.space" target="_blank" rel="noopener noreferrer">InteliSite</a> — intelisite.space
+    </p>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

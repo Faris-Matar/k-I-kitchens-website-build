@@ -1,0 +1,1164 @@
+/* ============================================================
+   CSS Custom Properties — K&I Kitchens Brand System
+   ============================================================ */
+:root {
+  --bg-primary:    #fafaf8;
+  --bg-secondary:  #f0ede6;
+  --bg-cream:      #ede8df;
+  --text-dark:     #1a1a1a;
+  --text-body:     #4a4a4a;
+  --text-muted:    #8a8a7a;
+  --accent:        #8b3a3a;
+  --accent-hover:  #a34545;
+  --wood:          #a87a52;
+  --wood-light:    #c4956a;
+  --wood-dark:     #8b6340;
+  --border:        rgba(0, 0, 0, 0.07);
+  --shadow-soft:   0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-med:    0 10px 48px rgba(0, 0, 0, 0.10);
+  --serif:         Georgia, 'Times New Roman', serif;
+  --sans:          system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif;
+  --max-w:         1200px;
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg-primary);
+  color: var(--text-body);
+  overflow-x: hidden;
+  /* overflow-y disabled by default; JS re-enables after opening scene */
+  overflow-y: hidden;
+}
+
+body.scroll-ready { overflow-y: auto; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   Opening Scene Overlay
+   ============================================================ */
+.opening-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.opening-line {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 3.5vw, 2.6rem);
+  color: var(--text-dark);
+  letter-spacing: 0.03em;
+  text-align: center;
+  opacity: 0;
+  position: absolute;
+  padding: 0 2rem;
+}
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 1.25rem 2.5rem;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.site-nav.scrolled {
+  background: rgba(250, 250, 248, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  letter-spacing: 0.04em;
+  font-weight: normal;
+}
+
+.nav-logo .amp { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-body);
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-links .nav-cta {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 0.55rem 1.3rem;
+  border-radius: 2px;
+  transition: background 0.2s !important;
+}
+
+.nav-links .nav-cta:hover { background: var(--accent-hover) !important; }
+
+/* ============================================================
+   Shared Eyebrow & Buttons
+   ============================================================ */
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.1rem;
+  font-family: var(--sans);
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.2rem;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  display: inline-block;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.2rem;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   Section 2 — Hero with Three.js Canvas
+   ============================================================ */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 6vw;
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 540px;
+  pointer-events: all;
+}
+
+.hero-content h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  color: var(--text-dark);
+  font-weight: normal;
+  line-height: 1.18;
+  margin-bottom: 1.4rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  font-size: 0.97rem;
+  color: var(--text-body);
+  line-height: 1.75;
+  margin-bottom: 2.2rem;
+  max-width: 420px;
+}
+
+/* Mobile art placeholder (shown instead of Three.js canvas on mobile) */
+.hero-mobile-art {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 42%;
+  background:
+    radial-gradient(ellipse at 40% 30%, rgba(255,248,235,0.9) 0%, transparent 55%),
+    linear-gradient(150deg, var(--wood-light) 0%, var(--wood) 55%, var(--wood-dark) 100%);
+  opacity: 0.55;
+}
+
+/* ============================================================
+   Section 3 — Cabinet Door Opening (CSS 3D)
+   ============================================================ */
+.door-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.door-section-label {
+  position: absolute;
+  top: 50%;
+  left: 6vw;
+  transform: translateY(-50%);
+  text-align: left;
+  pointer-events: none;
+}
+
+.door-section-label p {
+  font-family: var(--serif);
+  font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 240px;
+  letter-spacing: 0.02em;
+}
+
+.door-stage {
+  position: relative;
+  width: 260px;
+  height: 480px;
+  perspective: 1400px;
+}
+
+.door-interior {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 35% 45%, rgba(255, 242, 200, 0.85) 0%, rgba(240, 222, 165, 0.5) 40%, transparent 70%),
+    radial-gradient(ellipse at 75% 70%, rgba(220, 200, 140, 0.4) 0%, transparent 50%),
+    linear-gradient(145deg, #f6edd6 0%, #ede0bc 35%, #f2e6c8 65%, #e8d8b0 100%);
+  border: 1px solid rgba(168, 122, 82, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.door-interior-content {
+  text-align: center;
+  padding: 2.5rem 1.75rem;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.door-reveal-text {
+  font-family: var(--serif);
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  color: var(--text-dark);
+  line-height: 1.65;
+  letter-spacing: 0.015em;
+}
+
+.door-panel {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  border-radius: 3px;
+  cursor: default;
+  /* Oak/walnut door with layered grain simulation */
+  background:
+    repeating-linear-gradient(
+      91.8deg,
+      transparent 0px, transparent 5px,
+      rgba(90, 52, 18, 0.07) 5px, rgba(90, 52, 18, 0.07) 6px
+    ),
+    repeating-linear-gradient(
+      88.5deg,
+      transparent 0px, transparent 11px,
+      rgba(75, 42, 12, 0.05) 11px, rgba(75, 42, 12, 0.05) 12px
+    ),
+    repeating-linear-gradient(
+      90.8deg,
+      transparent 0px, transparent 22px,
+      rgba(110, 65, 20, 0.04) 22px, rgba(110, 65, 20, 0.04) 23px
+    ),
+    linear-gradient(
+      180deg,
+      #d8ae70 0%, #c9966c 14%, #bc8652 30%,
+      #c99768 46%, #d4a660 62%, #bc8454 78%, #c8966c 100%
+    );
+  box-shadow:
+    inset -4px 0 14px rgba(0, 0, 0, 0.18),
+    inset 3px 0 8px rgba(255, 255, 255, 0.18),
+    6px 0 28px rgba(0, 0, 0, 0.14);
+}
+
+.door-handle {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 64px;
+  border-radius: 3.5px;
+  background: linear-gradient(180deg,
+    #c0a038 0%, #e2c472 25%,
+    #caa840 50%, #f0d878 70%,
+    #c4a038 100%
+  );
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* Panel detail lines on door face */
+.door-panel::before,
+.door-panel::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  height: 1.5px;
+  background: rgba(80, 45, 15, 0.12);
+  border-radius: 1px;
+}
+
+.door-panel::before { top: 80px; }
+.door-panel::after  { bottom: 80px; }
+
+/* ============================================================
+   Section 4 — Drawer Slide Three.js
+   ============================================================ */
+.drawer-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+#drawer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.drawer-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12%;
+  pointer-events: none;
+}
+
+.drawer-text {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  color: var(--text-dark);
+  text-align: center;
+  max-width: 500px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  background: rgba(240, 237, 230, 0.7);
+  padding: 1rem 2rem;
+  border-radius: 2px;
+}
+
+/* Drawer mobile art placeholder */
+.drawer-mobile-art {
+  display: none;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-cream) 100%);
+}
+
+/* ============================================================
+   Section 5 — Craftsmanship Detail Panels
+   ============================================================ */
+.craft-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.craft-inner {
+  width: 100%;
+  max-width: var(--max-w);
+  padding: 0 4vw;
+  text-align: center;
+}
+
+.craft-panels {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.craft-panel {
+  flex: 0 0 220px;
+  height: 300px;
+  border-radius: 3px;
+  position: relative;
+  opacity: 0;
+  transform: scale(0.88) translateY(22px);
+  overflow: hidden;
+  box-shadow: var(--shadow-med);
+}
+
+/* Oak wood grain simulation */
+.panel-grain {
+  background:
+    repeating-linear-gradient(
+      92.2deg,
+      transparent 0px, transparent 4px,
+      rgba(88, 52, 16, 0.08) 4px, rgba(88, 52, 16, 0.08) 5px
+    ),
+    repeating-linear-gradient(
+      89.1deg,
+      transparent 0px, transparent 9px,
+      rgba(72, 40, 12, 0.055) 9px, rgba(72, 40, 12, 0.055) 10px
+    ),
+    repeating-linear-gradient(
+      91.4deg,
+      transparent 0px, transparent 18px,
+      rgba(108, 68, 22, 0.04) 18px, rgba(108, 68, 22, 0.04) 19px
+    ),
+    linear-gradient(175deg,
+      #d8ac6e 0%, #ca966c 13%, #bc8452 27%,
+      #c8956c 41%, #d2a460 57%, #ba8252 71%, #c6966e 100%
+    );
+}
+
+/* Brushed brass hardware */
+.panel-hardware {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px, transparent 2px,
+      rgba(185, 148, 38, 0.12) 2px, rgba(185, 148, 38, 0.12) 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px, transparent 5px,
+      rgba(210, 168, 50, 0.07) 5px, rgba(210, 168, 50, 0.07) 6px
+    ),
+    linear-gradient(130deg,
+      #c2a240 0%, #e2c86e 18%, #cca842 34%,
+      #ecd878 50%, #c4a040 66%, #daba5e 82%, #b89838 100%
+    );
+}
+
+/* Light stone / quartz surface */
+.panel-surface {
+  background:
+    repeating-linear-gradient(
+      44deg,
+      transparent 0px, transparent 28px,
+      rgba(158, 148, 136, 0.065) 28px, rgba(158, 148, 136, 0.065) 29px
+    ),
+    repeating-linear-gradient(
+      -51deg,
+      transparent 0px, transparent 21px,
+      rgba(142, 134, 122, 0.05) 21px, rgba(142, 134, 122, 0.05) 22px
+    ),
+    repeating-linear-gradient(
+      38deg,
+      transparent 0px, transparent 56px,
+      rgba(170, 158, 145, 0.04) 56px, rgba(170, 158, 145, 0.04) 57px
+    ),
+    linear-gradient(158deg,
+      #f5f1eb 0%, #ece8e0 22%, #f2ede8 44%,
+      #e8e4dc 66%, #f0ede8 88%, #f4f0ea 100%
+    );
+}
+
+.panel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  padding: 0.55rem 0;
+  background: rgba(250, 250, 248, 0.88);
+  font-family: var(--sans);
+}
+
+.craft-reveal-line {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  color: var(--text-dark);
+  letter-spacing: 0.02em;
+  opacity: 0;
+}
+
+/* ============================================================
+   Section 6 — Process
+   ============================================================ */
+.process-section {
+  background: var(--bg-secondary);
+  padding: 9rem 6vw;
+}
+
+.section-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.process-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  color: var(--text-dark);
+  font-weight: normal;
+  line-height: 1.2;
+  margin-bottom: 4.5rem;
+}
+
+.process-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3rem;
+}
+
+.process-step {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.process-step.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.process-step:nth-child(2) { transition-delay: 0.1s; }
+.process-step:nth-child(3) { transition-delay: 0.2s; }
+.process-step:nth-child(4) { transition-delay: 0.3s; }
+
+.step-number {
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  color: var(--accent);
+  opacity: 0.28;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.process-step h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  font-weight: normal;
+  margin-bottom: 0.7rem;
+}
+
+.process-step p {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.75;
+}
+
+/* ============================================================
+   Section 7 — Featured In Strip
+   ============================================================ */
+.featured-section {
+  background: var(--bg-primary);
+  padding: 5.5rem 2rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.featured-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+  font-family: var(--sans);
+}
+
+.featured-name {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  color: var(--text-dark);
+  font-weight: normal;
+  letter-spacing: 0.04em;
+}
+
+.featured-rule {
+  display: block;
+  width: 48px;
+  height: 1.5px;
+  background: var(--accent);
+  opacity: 0.5;
+  margin: 1.8rem auto 0;
+}
+
+/* ============================================================
+   Section 8 — Project Preview
+   ============================================================ */
+.projects-section {
+  background: var(--bg-secondary);
+  padding: 9rem 6vw;
+}
+
+.projects-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  color: var(--text-dark);
+  font-weight: normal;
+  line-height: 1.22;
+  margin-bottom: 4.5rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+}
+
+.project-card {
+  display: block;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+
+.project-card.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.project-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: var(--shadow-med);
+}
+
+.project-art {
+  width: 100%;
+  height: 360px;
+  transition: transform 0.4s ease;
+  overflow: hidden;
+}
+
+.project-card:hover .project-art {
+  transform: scale(1.025);
+}
+
+/* Muswell Hill — bright, warm-white kitchen with oak accents */
+.project-muswell {
+  background:
+    radial-gradient(ellipse at 68% 28%, rgba(255, 253, 245, 0.95) 0%, transparent 50%),
+    radial-gradient(ellipse at 22% 78%, rgba(200, 152, 108, 0.45) 0%, transparent 44%),
+    radial-gradient(ellipse at 50% 50%, rgba(240, 232, 218, 0.6) 0%, transparent 70%),
+    linear-gradient(148deg,
+      #f6f1e8 0%, #ece0cc 20%, #d8b888 38%,
+      #eadece 55%, #f4f0e8 75%, #faf8f4 100%
+    );
+}
+
+/* Bermondsey — contemporary, light grey with warm brass details */
+.project-bermondsey {
+  background:
+    radial-gradient(ellipse at 62% 22%, rgba(255, 255, 255, 0.9) 0%, transparent 48%),
+    radial-gradient(ellipse at 28% 72%, rgba(204, 172, 76, 0.32) 0%, transparent 42%),
+    radial-gradient(ellipse at 78% 65%, rgba(218, 214, 210, 0.5) 0%, transparent 40%),
+    linear-gradient(152deg,
+      #f3f1ef 0%, #e8e5e2 20%, #dad5cf 38%,
+      #e2deda 58%, #f0eeec 78%, #f8f6f4 100%
+    );
+}
+
+.project-info {
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+}
+
+.project-info h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  font-weight: normal;
+}
+
+.project-link {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.25s, transform 0.25s;
+  display: inline-block;
+}
+
+.project-card:hover .project-link {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   Section 9 — Closing CTA
+   ============================================================ */
+.cta-section {
+  background: var(--bg-cream);
+  padding: 10rem 2rem;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 4vw, 2.9rem);
+  color: var(--text-dark);
+  font-weight: normal;
+  line-height: 1.25;
+  margin-bottom: 1.6rem;
+}
+
+.cta-sub {
+  font-size: 0.97rem;
+  color: var(--text-body);
+  line-height: 1.75;
+  margin-bottom: 3rem;
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 2.75rem 6vw 1.5rem;
+}
+
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  letter-spacing: 0.04em;
+}
+
+.footer-brand .amp { color: var(--accent); }
+
+.footer-center { text-align: center; }
+
+.footer-phone {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.footer-phone:hover { color: var(--accent); }
+
+.footer-right { text-align: right; }
+
+.footer-location {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-credit {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.footer-credit a { color: var(--accent); }
+.footer-credit a:hover { text-decoration: underline; }
+
+/* ============================================================
+   Scroll Reveal Helper (Intersection Observer)
+   ============================================================ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+[data-reveal].visible {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal-delay="1"] { transition-delay: 0.1s; }
+[data-reveal-delay="2"] { transition-delay: 0.2s; }
+[data-reveal-delay="3"] { transition-delay: 0.3s; }
+[data-reveal-delay="4"] { transition-delay: 0.4s; }
+
+/* ============================================================
+   Portfolio Page — Hero
+   ============================================================ */
+.portfolio-hero {
+  background: var(--bg-secondary);
+  min-height: 50vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6vw 6rem;
+  padding-top: 8rem;
+}
+
+.portfolio-hero-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.portfolio-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: var(--text-dark);
+  font-weight: normal;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   Portfolio Page — Project Entries
+   ============================================================ */
+.portfolio-projects {
+  background: var(--bg-primary);
+  padding: 7rem 6vw;
+}
+
+.portfolio-project {
+  max-width: var(--max-w);
+  margin: 0 auto 7rem;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.portfolio-project:last-child { margin-bottom: 0; }
+
+.portfolio-project:nth-child(even) {
+  direction: rtl;
+}
+
+.portfolio-project:nth-child(even) > * {
+  direction: ltr;
+}
+
+.portfolio-art {
+  height: 520px;
+  border-radius: 3px;
+  box-shadow: var(--shadow-med);
+  overflow: hidden;
+}
+
+/* Muswell Hill — large format */
+.portfolio-muswell {
+  background:
+    radial-gradient(ellipse at 62% 30%, rgba(255, 252, 242, 0.98) 0%, transparent 45%),
+    radial-gradient(ellipse at 18% 75%, rgba(196, 149, 106, 0.5) 0%, transparent 45%),
+    radial-gradient(ellipse at 82% 72%, rgba(220, 200, 160, 0.4) 0%, transparent 40%),
+    linear-gradient(145deg,
+      #f6f2e8 0%, #ece0ca 18%, #dab880 35%,
+      #ecdece 52%, #f4f0e8 70%, #faf8f4 100%
+    );
+}
+
+/* Bermondsey — large format */
+.portfolio-bermondsey {
+  background:
+    radial-gradient(ellipse at 60% 20%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+    radial-gradient(ellipse at 25% 70%, rgba(204, 172, 78, 0.38) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 60%, rgba(212, 208, 202, 0.55) 0%, transparent 45%),
+    linear-gradient(150deg,
+      #f4f2f0 0%, #eae7e4 18%, #dad5cf 35%,
+      #e4e0dc 55%, #f0eeec 75%, #f8f7f5 100%
+    );
+}
+
+.portfolio-project-info { padding: 1rem 0; }
+
+.portfolio-project-info .eyebrow { margin-bottom: 0.8rem; }
+
+.portfolio-project-info h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--text-dark);
+  font-weight: normal;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.portfolio-project-info p {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+/* ============================================================
+   Portfolio Page — Style Range
+   ============================================================ */
+.styles-section {
+  background: var(--bg-secondary);
+  padding: 8rem 6vw;
+}
+
+.styles-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  color: var(--text-dark);
+  font-weight: normal;
+  margin-bottom: 4rem;
+}
+
+.styles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.style-card {
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  background: var(--bg-primary);
+}
+
+.style-art {
+  height: 240px;
+}
+
+/* Traditional — warm cream, sage green hints */
+.style-traditional {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(245, 242, 228, 0.9) 0%, transparent 55%),
+    linear-gradient(145deg,
+      #f0ecd8 0%, #e4dcc4 25%, #d0c9a8 50%,
+      #c8c49a 70%, #d8d4b8 100%
+    );
+}
+
+/* Designer — rich warm earth tones, light jewel */
+.style-designer {
+  background:
+    radial-gradient(ellipse at 40% 35%, rgba(248, 238, 226, 0.88) 0%, transparent 52%),
+    linear-gradient(145deg,
+      #f0e4d4 0%, #e8d2bc 28%, #d4b8a0 52%,
+      #e4c8b0 72%, #f0dcc8 100%
+    );
+}
+
+/* Contemporary — cool light grey */
+.style-contemporary {
+  background:
+    radial-gradient(ellipse at 55% 28%, rgba(252, 252, 252, 0.92) 0%, transparent 48%),
+    linear-gradient(145deg,
+      #f2f1ef 0%, #e8e6e4 25%, #dad8d4 50%,
+      #e4e2e0 70%, #f0eeed 100%
+    );
+}
+
+/* Ultra-Modern Handleless — sleek pale monochrome */
+.style-ultramodern {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.95) 0%, transparent 50%),
+    linear-gradient(155deg,
+      #f5f5f5 0%, #ebebeb 22%, #dcdcdc 48%,
+      #e8e8e8 68%, #f4f4f4 100%
+    );
+}
+
+.style-info {
+  padding: 1.25rem 1.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.style-info h3 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  font-weight: normal;
+  margin-bottom: 0.35rem;
+}
+
+.style-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Mobile — Under 768px
+   ============================================================ */
+@media (max-width: 768px) {
+  .site-nav { padding: 1rem 1.25rem; }
+  .nav-links a:not(.nav-cta) { display: none; }
+
+  /* Hero */
+  .hero-overlay {
+    padding: 0 1.5rem;
+    align-items: flex-end;
+    padding-bottom: 3rem;
+  }
+
+  #hero-canvas { display: none; }
+  .hero-mobile-art { display: block; }
+
+  /* Door — simpler on mobile, no pin */
+  .door-stage { width: 190px; height: 360px; }
+  .door-section-label { display: none; }
+
+  /* Drawer canvas hidden on mobile */
+  #drawer-canvas { display: none; }
+  .drawer-mobile-art { display: flex; }
+  .drawer-text {
+    background: rgba(240, 237, 230, 0.9);
+  }
+
+  /* Craftsmanship panels */
+  .craft-panels {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .craft-panel {
+    flex: none;
+    width: min(300px, 90vw);
+    height: 200px;
+  }
+
+  /* Process grid */
+  .process-timeline { grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  /* Projects */
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-art { height: 240px; }
+
+  /* Portfolio project layout */
+  .portfolio-project {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .portfolio-project:nth-child(even) { direction: ltr; }
+  .portfolio-art { height: 300px; }
+
+  /* Style grid */
+  .styles-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Footer */
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    text-align: center;
+  }
+  .footer-right { text-align: center; }
+
+  .cta-buttons { flex-direction: column; max-width: 300px; margin: 0 auto; }
+  .btn-primary, .btn-secondary { text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .process-timeline { grid-template-columns: 1fr; }
+  .styles-grid { grid-template-columns: 1fr; }
+  .style-art { height: 180px; }
+}
